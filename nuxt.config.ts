@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 import Theme from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
@@ -23,10 +22,22 @@ export default defineNuxtConfig({
                 options: {
                     darkModeSelector: '.app-dark'
                 }
-            }
+            },
+            unstyled: false
+        },
+        components: {
+            include: [
+                'Button', 'Menu', 'Timeline', 'Message', 'Panel', 'Tree',
+                'Dialog', 'Popover', 'DataTable', 'Column', 'InputText',
+                'Drawer', 'ConfirmPopup', 'Toast', 'FileUpload', 'Tooltip',
+                'ConfirmDialog', 'Tag', 'Carousel', 'Image', 'Galleria',
+                'ButtonGroup', 'SplitButton', 'Toolbar', 'PickList', 'OrderList',
+                'DataView', 'Rating', 'Badge', 'OverlayBadge', 'Chip', 'IconField',
+                'InputIcon', 'FloatLabel', 'Textarea', 'AutoComplete', 'DatePicker',
+                'TieredMenu', 'ContextMenu', 'MegaMenu', 'SelectButton', 'Chart'
+            ]
         }
     },
-    plugins: ['~/plugins/primevue.js'],
     app: {
         head: {
             charset: 'utf-8',
@@ -43,4 +54,17 @@ export default defineNuxtConfig({
             }
         }
     },
+    nitro: {
+        // Configure Nitro for Netlify deployment
+        preset: 'netlify-static',
+        storage: {
+            cache: {
+                driver: 'fs',
+                base: './.cache'
+            }
+        }
+    },
+    plugins: [
+        '~/plugins/theme.js'
+    ]
 })
